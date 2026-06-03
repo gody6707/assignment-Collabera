@@ -324,6 +324,8 @@ Known limits: production-grade secret management, deployment release promotion, 
 ./mvnw test
 ```
 
+The spy-based API integration test writes JSON result artifacts to `target/test-results/library-api-spy-integration-test.json` and `target/surefire-reports/TEST-com.assignment.book.assignment.api.LibraryApiSpyIntegrationTests.json`.
+
 ## CI/CD
 
 GitHub Actions workflows are included under `.github/workflows`:
