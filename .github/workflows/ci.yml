@@ -31,6 +31,12 @@ jobs:
       - name: Verify with Maven
         run: ./mvnw -B verify
 
+      - name: Upload JaCoCo report
+        uses: actions/upload-artifact@v4
+        with:
+          name: jacoco-report
+          path: target/site/jacoco
+
   docker-build:
     name: Build Docker image
     runs-on: ubuntu-latest

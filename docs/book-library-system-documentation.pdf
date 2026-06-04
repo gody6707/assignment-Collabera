@@ -1,0 +1,421 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [7 0 R 9 0 R 11 0 R 13 0 R 15 0 R 17 0 R 19 0 R] /Count 7 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+6 0 obj
+<< /Length 3094 >>
+stream
+q
+1 1 1 rg
+0 0 612 792 re f
+Q
+0 0 0 rg
+BT
+/F2 18 Tf 1 0 0 1 72 708 Tm (Book Library System) Tj
+/F2 14 Tf 1 0 0 1 72 659 Tm (Problem Statement) Tj
+/F1 9.5 Tf 1 0 0 1 72 632 Tm (Build a RESTful API that manages a simple library system. The API allows a user to) Tj
+/F1 9.5 Tf 1 0 0 1 72 620 Tm (register borrowers, register books, list books, borrow a book, and return a borrowed) Tj
+/F1 9.5 Tf 1 0 0 1 72 608 Tm (book.) Tj
+/F1 9.5 Tf 1 0 0 1 72 591 Tm (The implementation in this repository uses Java 17, Spring Boot, Spring MVC, Spring Data) Tj
+/F1 9.5 Tf 1 0 0 1 72 579 Tm (JPA, Spring Security, Flyway, H2 for local execution, PostgreSQL runtime support,) Tj
+/F1 9.5 Tf 1 0 0 1 72 567 Tm (Docker, GitHub Actions, and JaCoCo coverage reporting.) Tj
+/F2 14 Tf 1 0 0 1 72 540 Tm (Task Scope) Tj
+/F1 9.5 Tf 1 0 0 1 72 513 Tm (The API supports the following actions:) Tj
+/F1 9.5 Tf 1 0 0 1 72 496 Tm (1. Register a new borrower to the library.) Tj
+/F1 9.5 Tf 1 0 0 1 72 484 Tm (2. Register a new book to the library.) Tj
+/F1 9.5 Tf 1 0 0 1 72 472 Tm (3. List all books in the library.) Tj
+/F1 9.5 Tf 1 0 0 1 72 460 Tm (4. Get a borrower by id.) Tj
+/F1 9.5 Tf 1 0 0 1 72 448 Tm (5. Get a book by id.) Tj
+/F1 9.5 Tf 1 0 0 1 72 436 Tm (6. Borrow a book on behalf of a borrower.) Tj
+/F1 9.5 Tf 1 0 0 1 72 424 Tm (7. Return a borrowed book.) Tj
+/F2 14 Tf 1 0 0 1 72 397 Tm (Data Models) Tj
+/F2 11.5 Tf 1 0 0 1 72 363 Tm (Borrower) Tj
+/F1 9.5 Tf 1 0 0 1 72 342 Tm (A borrower represents a library member.) Tj
+/F3 7.8 Tf 1 0 0 1 72 325 Tm (| Field | Type | Rule |) Tj
+/F3 7.8 Tf 1 0 0 1 72 315 Tm (| `id` | `Long` | Database-generated primary key. |) Tj
+/F3 7.8 Tf 1 0 0 1 72 305 Tm (| `name` | `String` | Required, maximum 255 characters. |) Tj
+/F3 7.8 Tf 1 0 0 1 72 295 Tm (| `email` | `String` | Required, valid email, maximum 255 characters, unique. |) Tj
+/F2 11.5 Tf 1 0 0 1 72 273 Tm (Book) Tj
+/F1 9.5 Tf 1 0 0 1 72 252 Tm (A book represents a physical book copy in the library.) Tj
+/F3 7.8 Tf 1 0 0 1 72 235 Tm (| Field | Type | Rule |) Tj
+/F3 7.8 Tf 1 0 0 1 72 225 Tm (| `id` | `Long` | Database-generated primary key. |) Tj
+/F3 7.8 Tf 1 0 0 1 72 215 Tm (| `isbn` | `String` | Required, maximum 32 characters. |) Tj
+/F3 7.8 Tf 1 0 0 1 72 205 Tm (| `title` | `String` | Required, maximum 255 characters. |) Tj
+/F3 7.8 Tf 1 0 0 1 72 195 Tm (| `author` | `String` | Required, maximum 255 characters. |) Tj
+/F3 7.8 Tf 1 0 0 1 72 185 Tm (| `borrowedByBorrowerId` | `Long` | Null when the book is available; borrower id when) Tj
+/F3 7.8 Tf 1 0 0 1 72 175 Tm (borrowed. |) Tj
+/F3 7.8 Tf 1 0 0 1 72 165 Tm (| `version` | `Long` | JPA optimistic-lock version column. |) Tj
+/F1 9.5 Tf 1 0 0 1 72 150 Tm (ISBN behavior:) Tj
+/F1 9.5 Tf 1 0 0 1 72 133 Tm (- Two books with the same title, author, and ISBN are treated as separate physical) Tj
+/F1 9.5 Tf 1 0 0 1 72 121 Tm (  copies.) Tj
+/F1 9.5 Tf 1 0 0 1 72 109 Tm (- Two books with the same ISBN but different title or author are rejected.) Tj
+/F1 9.5 Tf 1 0 0 1 72 97 Tm (- Multiple physical copies with the same ISBN, title, and author are allowed.) Tj
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Length 3546 >>
+stream
+q
+1 1 1 rg
+0 0 612 792 re f
+Q
+0 0 0 rg
+BT
+/F2 14 Tf 1 0 0 1 72 720 Tm (Architecture) Tj
+/F1 9.5 Tf 1 0 0 1 72 693 Tm (The application follows a standard layered Spring Boot structure.) Tj
+/F3 7.8 Tf 1 0 0 1 72 676 Tm (| Layer | Package | Responsibility |) Tj
+/F3 7.8 Tf 1 0 0 1 72 666 Tm (| API | `com.assignment.book.assignment.api` | REST controllers and HTTP routing. |) Tj
+/F3 7.8 Tf 1 0 0 1 72 656 Tm (| DTO | `com.assignment.book.assignment.api.dto` | Request validation and response payloads.) Tj
+/F3 7.8 Tf 1 0 0 1 72 646 Tm (|) Tj
+/F3 7.8 Tf 1 0 0 1 72 636 Tm (| Service | `com.assignment.book.assignment.service` | Business rules, transactions, and) Tj
+/F3 7.8 Tf 1 0 0 1 72 626 Tm (conflict handling. |) Tj
+/F3 7.8 Tf 1 0 0 1 72 616 Tm (| Domain | `com.assignment.book.assignment.domain` | JPA entities and domain behavior. |) Tj
+/F3 7.8 Tf 1 0 0 1 72 606 Tm (| Repository | `com.assignment.book.assignment.repository` | Database access with Spring) Tj
+/F3 7.8 Tf 1 0 0 1 72 596 Tm (Data JPA. |) Tj
+/F3 7.8 Tf 1 0 0 1 72 586 Tm (| Support | `com.assignment.book.assignment.support` | ProblemDetail error handling and) Tj
+/F3 7.8 Tf 1 0 0 1 72 576 Tm (custom exceptions. |) Tj
+/F3 7.8 Tf 1 0 0 1 72 566 Tm (| Config | `com.assignment.book.assignment.config` | Security and OpenAPI configuration. |) Tj
+/F2 14 Tf 1 0 0 1 72 541 Tm (API Endpoints) Tj
+/F1 9.5 Tf 1 0 0 1 72 514 Tm (Base URL for local execution: http://localhost:8080.) Tj
+/F1 9.5 Tf 1 0 0 1 72 497 Tm (All /api/** endpoints require HTTP Basic authentication.) Tj
+/F1 9.5 Tf 1 0 0 1 72 480 Tm (Default local credentials:) Tj
+/F1 9.5 Tf 1 0 0 1 72 463 Tm (- Username: `admin`) Tj
+/F1 9.5 Tf 1 0 0 1 72 451 Tm (- Password: `admin`) Tj
+/F3 7.8 Tf 1 0 0 1 72 434 Tm (| Method | Endpoint | Description |) Tj
+/F3 7.8 Tf 1 0 0 1 72 424 Tm (| `POST` | `/api/borrowers` | Register a borrower. |) Tj
+/F3 7.8 Tf 1 0 0 1 72 414 Tm (| `GET` | `/api/borrowers/{borrowerId}` | Get borrower details. |) Tj
+/F3 7.8 Tf 1 0 0 1 72 404 Tm (| `POST` | `/api/books` | Register a physical book copy. |) Tj
+/F3 7.8 Tf 1 0 0 1 72 394 Tm (| `GET` | `/api/books` | List all books. |) Tj
+/F3 7.8 Tf 1 0 0 1 72 384 Tm (| `GET` | `/api/books/{bookId}` | Get book details. |) Tj
+/F3 7.8 Tf 1 0 0 1 72 374 Tm (| `POST` | `/api/borrowers/{borrowerId}/books/{bookId}/borrow` | Borrow an available book. |) Tj
+/F3 7.8 Tf 1 0 0 1 72 364 Tm (| `POST` | `/api/borrowers/{borrowerId}/books/{bookId}/return` | Return a borrowed book. |) Tj
+/F2 14 Tf 1 0 0 1 72 339 Tm (Example API Usage) Tj
+/F2 11.5 Tf 1 0 0 1 72 305 Tm (Register Borrower) Tj
+/F3 8.5 Tf 1 0 0 1 72 280 Tm (curl -i -X POST http://localhost:8080/api/borrowers \\) Tj
+/F3 8.5 Tf 1 0 0 1 72 269 Tm (  -u admin:admin \\) Tj
+/F3 8.5 Tf 1 0 0 1 72 258 Tm (  -H 'Content-Type: application/json' \\) Tj
+/F3 8.5 Tf 1 0 0 1 72 247 Tm (  -d '{"name":"Ada Lovelace","email":"ada@example.com"}') Tj
+/F1 9.5 Tf 1 0 0 1 72 227 Tm (Example response:) Tj
+/F3 8.5 Tf 1 0 0 1 72 206 Tm ({) Tj
+/F3 8.5 Tf 1 0 0 1 72 195 Tm (  "id": 1,) Tj
+/F3 8.5 Tf 1 0 0 1 72 184 Tm (  "name": "Ada Lovelace",) Tj
+/F3 8.5 Tf 1 0 0 1 72 173 Tm (  "email": "ada@example.com") Tj
+/F3 8.5 Tf 1 0 0 1 72 162 Tm (}) Tj
+/F2 11.5 Tf 1 0 0 1 72 135 Tm (Register Book) Tj
+/F3 8.5 Tf 1 0 0 1 72 110 Tm (curl -i -X POST http://localhost:8080/api/books \\) Tj
+/F3 8.5 Tf 1 0 0 1 72 99 Tm (  -u admin:admin \\) Tj
+/F3 8.5 Tf 1 0 0 1 72 88 Tm (  -H 'Content-Type: application/json' \\) Tj
+/F3 8.5 Tf 1 0 0 1 72 77 Tm (  -d '{"isbn":"9780134685991","title":"Effective Java","author":"Joshua) Tj
+ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 8 0 R >>
+endobj
+10 0 obj
+<< /Length 2828 >>
+stream
+q
+1 1 1 rg
+0 0 612 792 re f
+Q
+0 0 0 rg
+BT
+/F3 8.5 Tf 1 0 0 1 72 720 Tm (Bloch"}') Tj
+/F1 9.5 Tf 1 0 0 1 72 700 Tm (Example response:) Tj
+/F3 8.5 Tf 1 0 0 1 72 679 Tm ({) Tj
+/F3 8.5 Tf 1 0 0 1 72 668 Tm (  "id": 1,) Tj
+/F3 8.5 Tf 1 0 0 1 72 657 Tm (  "isbn": "9780134685991",) Tj
+/F3 8.5 Tf 1 0 0 1 72 646 Tm (  "title": "Effective Java",) Tj
+/F3 8.5 Tf 1 0 0 1 72 635 Tm (  "author": "Joshua Bloch",) Tj
+/F3 8.5 Tf 1 0 0 1 72 624 Tm (  "available": true) Tj
+/F3 8.5 Tf 1 0 0 1 72 613 Tm (}) Tj
+/F2 11.5 Tf 1 0 0 1 72 586 Tm (Borrow Book) Tj
+/F3 8.5 Tf 1 0 0 1 72 561 Tm (curl -i -X POST http://localhost:8080/api/borrowers/1/books/1/borrow \\) Tj
+/F3 8.5 Tf 1 0 0 1 72 550 Tm (  -u admin:admin) Tj
+/F1 9.5 Tf 1 0 0 1 72 530 Tm (Example response:) Tj
+/F3 8.5 Tf 1 0 0 1 72 509 Tm ({) Tj
+/F3 8.5 Tf 1 0 0 1 72 498 Tm (  "id": 1,) Tj
+/F3 8.5 Tf 1 0 0 1 72 487 Tm (  "isbn": "9780134685991",) Tj
+/F3 8.5 Tf 1 0 0 1 72 476 Tm (  "title": "Effective Java",) Tj
+/F3 8.5 Tf 1 0 0 1 72 465 Tm (  "author": "Joshua Bloch",) Tj
+/F3 8.5 Tf 1 0 0 1 72 454 Tm (  "available": false,) Tj
+/F3 8.5 Tf 1 0 0 1 72 443 Tm (  "borrowedByBorrowerId": 1) Tj
+/F3 8.5 Tf 1 0 0 1 72 432 Tm (}) Tj
+/F2 11.5 Tf 1 0 0 1 72 405 Tm (Return Book) Tj
+/F3 8.5 Tf 1 0 0 1 72 380 Tm (curl -i -X POST http://localhost:8080/api/borrowers/1/books/1/return \\) Tj
+/F3 8.5 Tf 1 0 0 1 72 369 Tm (  -u admin:admin) Tj
+/F1 9.5 Tf 1 0 0 1 72 349 Tm (Example response:) Tj
+/F3 8.5 Tf 1 0 0 1 72 328 Tm ({) Tj
+/F3 8.5 Tf 1 0 0 1 72 317 Tm (  "id": 1,) Tj
+/F3 8.5 Tf 1 0 0 1 72 306 Tm (  "isbn": "9780134685991",) Tj
+/F3 8.5 Tf 1 0 0 1 72 295 Tm (  "title": "Effective Java",) Tj
+/F3 8.5 Tf 1 0 0 1 72 284 Tm (  "author": "Joshua Bloch",) Tj
+/F3 8.5 Tf 1 0 0 1 72 273 Tm (  "available": true) Tj
+/F3 8.5 Tf 1 0 0 1 72 262 Tm (}) Tj
+/F2 14 Tf 1 0 0 1 72 232 Tm (Validation and Error Handling) Tj
+/F1 9.5 Tf 1 0 0 1 72 205 Tm (Validation rules are applied with Jakarta Bean Validation annotations on request DTOs.) Tj
+/F3 7.8 Tf 1 0 0 1 72 188 Tm (| Request | Validation |) Tj
+/F3 7.8 Tf 1 0 0 1 72 178 Tm (| Register borrower | `name` is required, `email` is required and must be valid. |) Tj
+/F3 7.8 Tf 1 0 0 1 72 168 Tm (| Register book | `isbn`, `title`, and `author` are required. |) Tj
+/F3 7.8 Tf 1 0 0 1 72 158 Tm (| Length limits | `isbn` max 32 characters; text fields max 255 characters. |) Tj
+/F1 9.5 Tf 1 0 0 1 72 143 Tm (Errors are returned using Spring ProblemDetail JSON.) Tj
+/F1 9.5 Tf 1 0 0 1 72 126 Tm (Common responses:) Tj
+/F3 7.8 Tf 1 0 0 1 72 109 Tm (| Status | Cause |) Tj
+/F3 7.8 Tf 1 0 0 1 72 99 Tm (| `400 Bad Request` | Request body fails validation. |) Tj
+/F3 7.8 Tf 1 0 0 1 72 89 Tm (| `401 Unauthorized` | Missing or invalid HTTP Basic credentials. |) Tj
+/F3 7.8 Tf 1 0 0 1 72 79 Tm (| `404 Not Found` | Borrower or book id does not exist. |) Tj
+ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 10 0 R >>
+endobj
+12 0 obj
+<< /Length 3086 >>
+stream
+q
+1 1 1 rg
+0 0 612 792 re f
+Q
+0 0 0 rg
+BT
+/F3 7.8 Tf 1 0 0 1 72 720 Tm (| `409 Conflict` | Duplicate borrower email, ISBN metadata mismatch, book already borrowed,) Tj
+/F3 7.8 Tf 1 0 0 1 72 710 Tm (book not borrowed, or wrong borrower returning a book. |) Tj
+/F1 9.5 Tf 1 0 0 1 72 695 Tm (Example validation error:) Tj
+/F3 8.5 Tf 1 0 0 1 72 674 Tm ({) Tj
+/F3 8.5 Tf 1 0 0 1 72 663 Tm (  "title": "Bad Request",) Tj
+/F3 8.5 Tf 1 0 0 1 72 652 Tm (  "status": 400,) Tj
+/F3 8.5 Tf 1 0 0 1 72 641 Tm (  "detail": "Request validation failed",) Tj
+/F3 8.5 Tf 1 0 0 1 72 630 Tm (  "instance": "/api/borrowers",) Tj
+/F3 8.5 Tf 1 0 0 1 72 619 Tm (  "validationErrors": {) Tj
+/F3 8.5 Tf 1 0 0 1 72 608 Tm (    "email": "must be a well-formed email address") Tj
+/F3 8.5 Tf 1 0 0 1 72 597 Tm (  }) Tj
+/F3 8.5 Tf 1 0 0 1 72 586 Tm (}) Tj
+/F2 14 Tf 1 0 0 1 72 556 Tm (Database Design) Tj
+/F1 9.5 Tf 1 0 0 1 72 529 Tm (Schema migration is managed by Flyway in) Tj
+/F1 9.5 Tf 1 0 0 1 72 517 Tm (src/main/resources/db/migration/V1__create_library_schema.sql.) Tj
+/F1 9.5 Tf 1 0 0 1 72 500 Tm (Tables:) Tj
+/F1 9.5 Tf 1 0 0 1 72 483 Tm (1. `borrowers`) Tj
+/F1 9.5 Tf 1 0 0 1 72 471 Tm (   - Primary key: id) Tj
+/F1 9.5 Tf 1 0 0 1 72 459 Tm (   - Unique constraint: email) Tj
+/F1 9.5 Tf 1 0 0 1 72 447 Tm (2. `books`) Tj
+/F1 9.5 Tf 1 0 0 1 72 435 Tm (   - Primary key: id) Tj
+/F1 9.5 Tf 1 0 0 1 72 423 Tm (   - Foreign key: borrowed_by_borrower_id references borrowers\(id\)) Tj
+/F1 9.5 Tf 1 0 0 1 72 411 Tm (   - Index: idx_books_isbn) Tj
+/F1 9.5 Tf 1 0 0 1 72 394 Tm (H2 is used by default for local execution. PostgreSQL runtime support is included for) Tj
+/F1 9.5 Tf 1 0 0 1 72 382 Tm (non-local environments by setting SPRING_DATASOURCE_URL, SPRING_DATASOURCE_USERNAME, and) Tj
+/F1 9.5 Tf 1 0 0 1 72 370 Tm (SPRING_DATASOURCE_PASSWORD.) Tj
+/F2 14 Tf 1 0 0 1 72 343 Tm (Concurrency Control) Tj
+/F1 9.5 Tf 1 0 0 1 72 316 Tm (Borrowing and returning use transactional service methods. Book lookup for borrow and) Tj
+/F1 9.5 Tf 1 0 0 1 72 304 Tm (return uses pessimistic write locking through BookRepository.findByIdForUpdate\(...\).) Tj
+/F1 9.5 Tf 1 0 0 1 72 287 Tm (This prevents two borrowers from successfully borrowing the same physical book copy at) Tj
+/F1 9.5 Tf 1 0 0 1 72 275 Tm (the same time.) Tj
+/F2 14 Tf 1 0 0 1 72 248 Tm (Security) Tj
+/F1 9.5 Tf 1 0 0 1 72 221 Tm (The application uses HTTP Basic authentication for /api/** routes.) Tj
+/F1 9.5 Tf 1 0 0 1 72 204 Tm (Credentials are externalized:) Tj
+/F3 8.5 Tf 1 0 0 1 72 183 Tm (app.security.username=${APP_SECURITY_USERNAME:admin}) Tj
+/F3 8.5 Tf 1 0 0 1 72 172 Tm (app.security.password=${APP_SECURITY_PASSWORD:admin}) Tj
+/F1 9.5 Tf 1 0 0 1 72 152 Tm (Best practice:) Tj
+/F1 9.5 Tf 1 0 0 1 72 135 Tm (- Keep `admin/admin` only for local development.) Tj
+/F1 9.5 Tf 1 0 0 1 72 123 Tm (- Override credentials in deployed environments.) Tj
+/F1 9.5 Tf 1 0 0 1 72 111 Tm (- Store production secrets in environment or platform secret management.) Tj
+/F1 9.5 Tf 1 0 0 1 72 94 Tm (Swagger UI and OpenAPI JSON are public for API exploration.) Tj
+ET
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 12 0 R >>
+endobj
+14 0 obj
+<< /Length 2761 >>
+stream
+q
+1 1 1 rg
+0 0 612 792 re f
+Q
+0 0 0 rg
+BT
+/F2 14 Tf 1 0 0 1 72 720 Tm (OpenAPI and Postman) Tj
+/F1 9.5 Tf 1 0 0 1 72 693 Tm (Swagger UI:) Tj
+/F1 9.5 Tf 1 0 0 1 72 676 Tm (- `http://localhost:8080/swagger-ui/index.html`) Tj
+/F1 9.5 Tf 1 0 0 1 72 659 Tm (OpenAPI JSON:) Tj
+/F1 9.5 Tf 1 0 0 1 72 642 Tm (- `http://localhost:8080/v3/api-docs`) Tj
+/F1 9.5 Tf 1 0 0 1 72 625 Tm (Postman collection:) Tj
+/F1 9.5 Tf 1 0 0 1 72 608 Tm (- `postman/book-library-system.postman_collection.json`) Tj
+/F1 9.5 Tf 1 0 0 1 72 591 Tm (The Postman collection includes default variables for baseUrl, username, and password.) Tj
+/F2 14 Tf 1 0 0 1 72 564 Tm (Testing) Tj
+/F1 9.5 Tf 1 0 0 1 72 537 Tm (Test coverage includes:) Tj
+/F1 9.5 Tf 1 0 0 1 72 520 Tm (1. Spring context loading.) Tj
+/F1 9.5 Tf 1 0 0 1 72 508 Tm (2. Full borrower and book registration flow.) Tj
+/F1 9.5 Tf 1 0 0 1 72 496 Tm (3. Borrow and return flow.) Tj
+/F1 9.5 Tf 1 0 0 1 72 484 Tm (4. Duplicate ISBN metadata conflict.) Tj
+/F1 9.5 Tf 1 0 0 1 72 472 Tm (5. Duplicate borrow prevention.) Tj
+/F1 9.5 Tf 1 0 0 1 72 460 Tm (6. Request validation errors.) Tj
+/F1 9.5 Tf 1 0 0 1 72 448 Tm (7. Unauthenticated API rejection.) Tj
+/F1 9.5 Tf 1 0 0 1 72 436 Tm (8. OpenAPI documentation exposure.) Tj
+/F1 9.5 Tf 1 0 0 1 72 424 Tm (9. Full spy-based integration test that verifies controller-to-service delegation.) Tj
+/F1 9.5 Tf 1 0 0 1 72 407 Tm (Run tests:) Tj
+/F3 8.5 Tf 1 0 0 1 72 386 Tm (./mvnw test) Tj
+/F1 9.5 Tf 1 0 0 1 72 366 Tm (Run full verification with coverage:) Tj
+/F3 8.5 Tf 1 0 0 1 72 345 Tm (./mvnw verify) Tj
+/F2 14 Tf 1 0 0 1 72 315 Tm (Test Reports) Tj
+/F1 9.5 Tf 1 0 0 1 72 288 Tm (Surefire reports are generated in:) Tj
+/F1 9.5 Tf 1 0 0 1 72 271 Tm (- `target/surefire-reports`) Tj
+/F1 9.5 Tf 1 0 0 1 72 254 Tm (The spy-based integration test also exports JSON result artifacts:) Tj
+/F1 9.5 Tf 1 0 0 1 72 237 Tm (- `target/test-results/library-api-spy-integration-test.json`) Tj
+/F1 9.5 Tf 1 0 0 1 72 225 Tm (- `target/surefire-reports/TEST-) Tj
+/F1 9.5 Tf 1 0 0 1 72 213 Tm (  com.assignment.book.assignment.api.LibraryApiSpyIntegrationTests.json`) Tj
+/F1 9.5 Tf 1 0 0 1 72 196 Tm (JaCoCo coverage reports are generated in:) Tj
+/F1 9.5 Tf 1 0 0 1 72 179 Tm (- HTML: `target/site/jacoco/index.html`) Tj
+/F1 9.5 Tf 1 0 0 1 72 167 Tm (- XML: `target/site/jacoco/jacoco.xml`) Tj
+/F1 9.5 Tf 1 0 0 1 72 155 Tm (- CSV: `target/site/jacoco/jacoco.csv`) Tj
+/F1 9.5 Tf 1 0 0 1 72 138 Tm (Current verified coverage:) Tj
+/F3 7.8 Tf 1 0 0 1 72 121 Tm (| Metric | Coverage |) Tj
+/F3 7.8 Tf 1 0 0 1 72 111 Tm (| Line | `93.48%` |) Tj
+/F3 7.8 Tf 1 0 0 1 72 101 Tm (| Branch | `59.09%` |) Tj
+/F3 7.8 Tf 1 0 0 1 72 91 Tm (| Instruction | `89.67%` |) Tj
+/F3 7.8 Tf 1 0 0 1 72 81 Tm (| Method | `88.68%` |) Tj
+ET
+endstream
+endobj
+15 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 14 0 R >>
+endobj
+16 0 obj
+<< /Length 2920 >>
+stream
+q
+1 1 1 rg
+0 0 612 792 re f
+Q
+0 0 0 rg
+BT
+/F1 9.5 Tf 1 0 0 1 72 720 Tm (The Maven build enforces minimum coverage of 90% line coverage and 50% branch coverage.) Tj
+/F2 14 Tf 1 0 0 1 72 693 Tm (CI/CD) Tj
+/F1 9.5 Tf 1 0 0 1 72 666 Tm (GitHub Actions workflows are included under .github/workflows.) Tj
+/F2 11.5 Tf 1 0 0 1 72 642 Tm (CI) Tj
+/F1 9.5 Tf 1 0 0 1 72 621 Tm (ci.yml runs on pull requests and pushes to main or master.) Tj
+/F1 9.5 Tf 1 0 0 1 72 604 Tm (Pipeline steps:) Tj
+/F1 9.5 Tf 1 0 0 1 72 587 Tm (1. Check out source code.) Tj
+/F1 9.5 Tf 1 0 0 1 72 575 Tm (2. Set up Java 17.) Tj
+/F1 9.5 Tf 1 0 0 1 72 563 Tm (3. Run `./mvnw -B verify`.) Tj
+/F1 9.5 Tf 1 0 0 1 72 551 Tm (4. Upload JaCoCo report artifact.) Tj
+/F1 9.5 Tf 1 0 0 1 72 539 Tm (5. Build Docker image without publishing.) Tj
+/F2 11.5 Tf 1 0 0 1 72 515 Tm (Docker Publish) Tj
+/F1 9.5 Tf 1 0 0 1 72 494 Tm (docker-publish.yml runs on pushes to main, master, version tags matching v*.*.*, or) Tj
+/F1 9.5 Tf 1 0 0 1 72 482 Tm (manual dispatch.) Tj
+/F1 9.5 Tf 1 0 0 1 72 465 Tm (Pipeline steps:) Tj
+/F1 9.5 Tf 1 0 0 1 72 448 Tm (1. Verify the Maven build.) Tj
+/F1 9.5 Tf 1 0 0 1 72 436 Tm (2. Build the Docker image.) Tj
+/F1 9.5 Tf 1 0 0 1 72 424 Tm (3. Publish image to GitHub Container Registry using `GITHUB_TOKEN`.) Tj
+/F2 14 Tf 1 0 0 1 72 397 Tm (Containerization) Tj
+/F1 9.5 Tf 1 0 0 1 72 370 Tm (Build image:) Tj
+/F3 8.5 Tf 1 0 0 1 72 349 Tm (docker build -t book-library-system .) Tj
+/F1 9.5 Tf 1 0 0 1 72 329 Tm (Run container:) Tj
+/F3 8.5 Tf 1 0 0 1 72 308 Tm (docker run --rm -p 8080:8080 \\) Tj
+/F3 8.5 Tf 1 0 0 1 72 297 Tm (  -e APP_SECURITY_USERNAME=admin \\) Tj
+/F3 8.5 Tf 1 0 0 1 72 286 Tm (  -e APP_SECURITY_PASSWORD=admin \\) Tj
+/F3 8.5 Tf 1 0 0 1 72 275 Tm (  book-library-system) Tj
+/F1 9.5 Tf 1 0 0 1 72 255 Tm (The Dockerfile uses a multi-stage build:) Tj
+/F1 9.5 Tf 1 0 0 1 72 238 Tm (1. Build stage: Eclipse Temurin 17 JDK.) Tj
+/F1 9.5 Tf 1 0 0 1 72 226 Tm (2. Runtime stage: Eclipse Temurin 17 JRE.) Tj
+/F2 14 Tf 1 0 0 1 72 199 Tm (Configuration) Tj
+/F1 9.5 Tf 1 0 0 1 72 172 Tm (Important environment variables:) Tj
+/F3 7.8 Tf 1 0 0 1 72 155 Tm (| Variable | Purpose | Default |) Tj
+/F3 7.8 Tf 1 0 0 1 72 145 Tm (| `SERVER_PORT` | HTTP port | `8080` |) Tj
+/F3 7.8 Tf 1 0 0 1 72 135 Tm (| `APP_SECURITY_USERNAME` | Basic Auth username | `admin` |) Tj
+/F3 7.8 Tf 1 0 0 1 72 125 Tm (| `APP_SECURITY_PASSWORD` | Basic Auth password | `admin` |) Tj
+/F3 7.8 Tf 1 0 0 1 72 115 Tm (| `SPRING_DATASOURCE_URL` | JDBC URL | H2 in-memory database |) Tj
+/F3 7.8 Tf 1 0 0 1 72 105 Tm (| `SPRING_DATASOURCE_USERNAME` | Database username | `sa` |) Tj
+/F3 7.8 Tf 1 0 0 1 72 95 Tm (| `SPRING_DATASOURCE_PASSWORD` | Database password | empty |) Tj
+/F3 7.8 Tf 1 0 0 1 72 85 Tm (| `SPRING_FLYWAY_ENABLED` | Enable Flyway migrations | `true` |) Tj
+/F3 7.8 Tf 1 0 0 1 72 75 Tm (| `SPRINGDOC_SWAGGER_UI_ENABLED` | Enable Swagger UI | `true` |) Tj
+ET
+endstream
+endobj
+17 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 16 0 R >>
+endobj
+18 0 obj
+<< /Length 2380 >>
+stream
+q
+1 1 1 rg
+0 0 612 792 re f
+Q
+0 0 0 rg
+BT
+/F2 14 Tf 1 0 0 1 72 710 Tm (Assumptions) Tj
+/F1 9.5 Tf 1 0 0 1 72 683 Tm (1. Borrower email addresses are unique.) Tj
+/F1 9.5 Tf 1 0 0 1 72 671 Tm (2. ISBN values are stored as trimmed strings and are not check-digit validated.) Tj
+/F1 9.5 Tf 1 0 0 1 72 659 Tm (3. Title and author equality for the same ISBN is exact after trimming.) Tj
+/F1 9.5 Tf 1 0 0 1 72 647 Tm (4. Borrowing is performed by physical book id, not by ISBN.) Tj
+/F1 9.5 Tf 1 0 0 1 72 635 Tm (5. A borrower can borrow multiple different books at the same time.) Tj
+/F1 9.5 Tf 1 0 0 1 72 623 Tm (6. A book can only be returned by the borrower who currently has it.) Tj
+/F1 9.5 Tf 1 0 0 1 72 611 Tm (7. H2 is acceptable for local development and automated tests.) Tj
+/F1 9.5 Tf 1 0 0 1 72 599 Tm (8. PostgreSQL can be used in deployed environments through environment configuration.) Tj
+/F2 14 Tf 1 0 0 1 72 572 Tm (Requirement Mapping) Tj
+/F3 7.8 Tf 1 0 0 1 72 545 Tm (| Requirement | Implementation |) Tj
+/F3 7.8 Tf 1 0 0 1 72 535 Tm (| Use Java 17 and Spring Boot | Configured in `pom.xml`; application uses Spring Boot 4.0.6.) Tj
+/F3 7.8 Tf 1 0 0 1 72 525 Tm (|) Tj
+/F3 7.8 Tf 1 0 0 1 72 515 Tm (| Configurable runtime environment | Environment variables in `application.properties`. |) Tj
+/F3 7.8 Tf 1 0 0 1 72 505 Tm (| Package dependencies | Maven dependencies and Maven wrapper. |) Tj
+/F3 7.8 Tf 1 0 0 1 72 495 Tm (| Data validation | Jakarta Bean Validation DTO annotations. |) Tj
+/F3 7.8 Tf 1 0 0 1 72 485 Tm (| Error handling | `ApiExceptionHandler` with ProblemDetail JSON. |) Tj
+/F3 7.8 Tf 1 0 0 1 72 475 Tm (| Store borrower and book data | JPA entities, repositories, Flyway schema. |) Tj
+/F3 7.8 Tf 1 0 0 1 72 465 Tm (| REST API endpoints | `BookController` and `BorrowerController`. |) Tj
+/F3 7.8 Tf 1 0 0 1 72 455 Tm (| Multiple copies per ISBN | Service allows same ISBN with same title and author. |) Tj
+/F3 7.8 Tf 1 0 0 1 72 445 Tm (| Prevent mismatched ISBN metadata | Service returns `409 Conflict`. |) Tj
+/F3 7.8 Tf 1 0 0 1 72 435 Tm (| Prevent double borrowing | Pessimistic lock and availability check. |) Tj
+/F3 7.8 Tf 1 0 0 1 72 425 Tm (| Clear API documentation | README, Swagger UI, Postman collection, this document. |) Tj
+/F3 7.8 Tf 1 0 0 1 72 415 Tm (| Assumption documentation | Assumptions section in README and this document. |) Tj
+ET
+endstream
+endobj
+19 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 18 0 R >>
+endobj
+xref
+0 20
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000156 00000 n 
+0000000226 00000 n 
+0000000301 00000 n 
+0000000369 00000 n 
+0000003515 00000 n 
+0000003661 00000 n 
+0000007259 00000 n 
+0000007405 00000 n 
+0000010286 00000 n 
+0000010434 00000 n 
+0000013573 00000 n 
+0000013721 00000 n 
+0000016535 00000 n 
+0000016683 00000 n 
+0000019656 00000 n 
+0000019804 00000 n 
+0000022237 00000 n 
+trailer
+<< /Size 20 /Root 1 0 R >>
+startxref
+22385
+%%EOF

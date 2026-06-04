@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Book Library System Documentation</title>
+  <style>
+    @page { size: letter; margin: 0.75in; }
+    body { font-family: Arial, Helvetica, sans-serif; color: #111; font-size: 11pt; line-height: 1.35; max-width: 7in; margin: 0 auto; }
+    h1 { font-size: 18pt; font-weight: 500; margin: 0 0 0.35in; }
+    h2 { font-size: 14pt; margin: 0.24in 0 0.10in; }
+    h3 { font-size: 12pt; margin: 0.18in 0 0.08in; }
+    p { margin: 0 0 0.10in; }
+    ul, ol { margin-top: 0.05in; margin-bottom: 0.12in; }
+    li { margin-bottom: 0.03in; }
+    table { border-collapse: collapse; width: 100%; margin: 0.12in 0; font-size: 10pt; }
+    th, td { border: 1px solid #ccc; padding: 5px 7px; vertical-align: top; }
+    th { background: #f3f3f3; text-align: left; }
+    code { font-family: Menlo, Consolas, monospace; font-size: 9.5pt; background: #f6f6f6; padding: 1px 3px; }
+    pre { background: #f6f6f6; border: 1px solid #ddd; padding: 8px; overflow-wrap: anywhere; white-space: pre-wrap; font-size: 9pt; }
+    .page-break { page-break-before: always; }
+  </style>
+</head>
+<body>
+<h1>Book Library System</h1>
+
+<h2>Problem Statement</h2>
+<p>Build a RESTful API that manages a simple library system. The API allows a user to register borrowers, register books, list books, borrow a book, and return a borrowed book.</p>
+<p>The implementation uses Java 17, Spring Boot, Spring MVC, Spring Data JPA, Spring Security, Flyway, H2 for local execution, PostgreSQL runtime support, Docker, GitHub Actions, and JaCoCo coverage reporting.</p>
+
+<h2>Task Scope</h2>
+<ol>
+  <li>Register a new borrower to the library.</li>
+  <li>Register a new book to the library.</li>
+  <li>List all books in the library.</li>
+  <li>Get a borrower by id.</li>
+  <li>Get a book by id.</li>
+  <li>Borrow a book on behalf of a borrower.</li>
+  <li>Return a borrowed book.</li>
+</ol>
+
+<h2>Data Models</h2>
+<h3>Borrower</h3>
+<table><tr><th>Field</th><th>Type</th><th>Rule</th></tr><tr><td><code>id</code></td><td><code>Long</code></td><td>Database-generated primary key.</td></tr><tr><td><code>name</code></td><td><code>String</code></td><td>Required, maximum 255 characters.</td></tr><tr><td><code>email</code></td><td><code>String</code></td><td>Required, valid email, maximum 255 characters, unique.</td></tr></table>
+<h3>Book</h3>
+<table><tr><th>Field</th><th>Type</th><th>Rule</th></tr><tr><td><code>id</code></td><td><code>Long</code></td><td>Database-generated primary key.</td></tr><tr><td><code>isbn</code></td><td><code>String</code></td><td>Required, maximum 32 characters.</td></tr><tr><td><code>title</code></td><td><code>String</code></td><td>Required, maximum 255 characters.</td></tr><tr><td><code>author</code></td><td><code>String</code></td><td>Required, maximum 255 characters.</td></tr><tr><td><code>borrowedByBorrowerId</code></td><td><code>Long</code></td><td>Null when available; borrower id when borrowed.</td></tr><tr><td><code>version</code></td><td><code>Long</code></td><td>JPA optimistic-lock version column.</td></tr></table>
+<p>Books with the same ISBN, title, and author are treated as separate physical copies. Books with the same ISBN but different title or author are rejected.</p>
+
+<h2>Architecture</h2>
+<table><tr><th>Layer</th><th>Package</th><th>Responsibility</th></tr><tr><td>API</td><td><code>com.assignment.book.assignment.api</code></td><td>REST controllers and HTTP routing.</td></tr><tr><td>DTO</td><td><code>com.assignment.book.assignment.api.dto</code></td><td>Request validation and response payloads.</td></tr><tr><td>Service</td><td><code>com.assignment.book.assignment.service</code></td><td>Business rules, transactions, and conflict handling.</td></tr><tr><td>Domain</td><td><code>com.assignment.book.assignment.domain</code></td><td>JPA entities and domain behavior.</td></tr><tr><td>Repository</td><td><code>com.assignment.book.assignment.repository</code></td><td>Database access with Spring Data JPA.</td></tr><tr><td>Support</td><td><code>com.assignment.book.assignment.support</code></td><td>ProblemDetail error handling and custom exceptions.</td></tr><tr><td>Config</td><td><code>com.assignment.book.assignment.config</code></td><td>Security and OpenAPI configuration.</td></tr></table>
+
+<h2>API Endpoints</h2>
+<p>Base URL for local execution: <code>http://localhost:8080</code>. All <code>/api/**</code> endpoints require HTTP Basic authentication.</p>
+<table><tr><th>Method</th><th>Endpoint</th><th>Description</th></tr><tr><td><code>POST</code></td><td><code>/api/borrowers</code></td><td>Register a borrower.</td></tr><tr><td><code>GET</code></td><td><code>/api/borrowers/{borrowerId}</code></td><td>Get borrower details.</td></tr><tr><td><code>POST</code></td><td><code>/api/books</code></td><td>Register a physical book copy.</td></tr><tr><td><code>GET</code></td><td><code>/api/books</code></td><td>List all books.</td></tr><tr><td><code>GET</code></td><td><code>/api/books/{bookId}</code></td><td>Get book details.</td></tr><tr><td><code>POST</code></td><td><code>/api/borrowers/{borrowerId}/books/{bookId}/borrow</code></td><td>Borrow an available book.</td></tr><tr><td><code>POST</code></td><td><code>/api/borrowers/{borrowerId}/books/{bookId}/return</code></td><td>Return a borrowed book.</td></tr></table>
+
+<h2>Example API Usage</h2>
+<h3>Register Borrower</h3>
+<pre>curl -i -X POST http://localhost:8080/api/borrowers \
+  -u admin:admin \
+  -H 'Content-Type: application/json' \
+  -d '{"name":"Ada Lovelace","email":"ada@example.com"}'</pre>
+<h3>Register Book</h3>
+<pre>curl -i -X POST http://localhost:8080/api/books \
+  -u admin:admin \
+  -H 'Content-Type: application/json' \
+  -d '{"isbn":"9780134685991","title":"Effective Java","author":"Joshua Bloch"}'</pre>
+<h3>Borrow Book</h3>
+<pre>curl -i -X POST http://localhost:8080/api/borrowers/1/books/1/borrow \
+  -u admin:admin</pre>
+<h3>Return Book</h3>
+<pre>curl -i -X POST http://localhost:8080/api/borrowers/1/books/1/return \
+  -u admin:admin</pre>
+
+<h2>Validation and Error Handling</h2>
+<table><tr><th>Status</th><th>Cause</th></tr><tr><td><code>400 Bad Request</code></td><td>Request body fails validation.</td></tr><tr><td><code>401 Unauthorized</code></td><td>Missing or invalid HTTP Basic credentials.</td></tr><tr><td><code>404 Not Found</code></td><td>Borrower or book id does not exist.</td></tr><tr><td><code>409 Conflict</code></td><td>Duplicate borrower email, ISBN metadata mismatch, invalid borrow state, or wrong borrower return.</td></tr></table>
+<p>Errors use Spring <code>ProblemDetail</code> JSON with optional <code>validationErrors</code>.</p>
+
+<div class="page-break"></div>
+<h2>Database Design</h2>
+<p>Flyway owns schema migration in <code>src/main/resources/db/migration/V1__create_library_schema.sql</code>.</p>
+<ol><li><code>borrowers</code>: primary key <code>id</code>, unique <code>email</code>.</li><li><code>books</code>: primary key <code>id</code>, foreign key <code>borrowed_by_borrower_id</code>, index <code>idx_books_isbn</code>.</li></ol>
+<p>H2 is used by default for local execution. PostgreSQL runtime support is included through datasource environment variables.</p>
+
+<h2>Concurrency Control</h2>
+<p>Borrowing and returning use transactional service methods. Book lookup for borrow and return uses pessimistic write locking through <code>BookRepository.findByIdForUpdate(...)</code>. This prevents two borrowers from successfully borrowing the same physical book copy at the same time.</p>
+
+<h2>Security</h2>
+<p>The application uses HTTP Basic authentication for <code>/api/**</code>. Credentials are externalized through <code>APP_SECURITY_USERNAME</code> and <code>APP_SECURITY_PASSWORD</code>. Default <code>admin/admin</code> credentials are intended only for local development.</p>
+
+<h2>OpenAPI and Postman</h2>
+<ul><li>Swagger UI: <code>http://localhost:8080/swagger-ui/index.html</code></li><li>OpenAPI JSON: <code>http://localhost:8080/v3/api-docs</code></li><li>Postman collection: <code>postman/book-library-system.postman_collection.json</code></li></ul>
+
+<h2>Testing</h2>
+<ol><li>Spring context loading.</li><li>Borrower and book registration flow.</li><li>Borrow and return flow.</li><li>Duplicate ISBN metadata conflict.</li><li>Duplicate borrow prevention.</li><li>Request validation errors.</li><li>Unauthenticated API rejection.</li><li>OpenAPI documentation exposure.</li><li>Full spy-based integration test verifying controller-to-service delegation.</li></ol>
+<pre>./mvnw test
+./mvnw verify</pre>
+
+<h2>Test Reports and Coverage</h2>
+<ul><li>Surefire reports: <code>target/surefire-reports</code></li><li>Spy JSON result: <code>target/test-results/library-api-spy-integration-test.json</code></li><li>JaCoCo HTML: <code>target/site/jacoco/index.html</code></li><li>JaCoCo XML: <code>target/site/jacoco/jacoco.xml</code></li><li>JaCoCo CSV: <code>target/site/jacoco/jacoco.csv</code></li></ul>
+<table><tr><th>Metric</th><th>Coverage</th></tr><tr><td>Line</td><td><code>93.48%</code></td></tr><tr><td>Branch</td><td><code>59.09%</code></td></tr><tr><td>Instruction</td><td><code>89.67%</code></td></tr><tr><td>Method</td><td><code>88.68%</code></td></tr></table>
+<p>The Maven build enforces minimum coverage of 90% line coverage and 50% branch coverage.</p>
+
+<h2>CI/CD</h2>
+<p><code>ci.yml</code> runs on pull requests and pushes to <code>main</code> or <code>master</code>. It sets up Java 17, runs <code>./mvnw -B verify</code>, uploads the JaCoCo report artifact, and builds the Docker image without publishing.</p>
+<p><code>docker-publish.yml</code> verifies the Maven build, builds the Docker image, and publishes it to GitHub Container Registry.</p>
+
+<h2>Containerization</h2>
+<pre>docker build -t book-library-system .
+docker run --rm -p 8080:8080 \
+  -e APP_SECURITY_USERNAME=admin \
+  -e APP_SECURITY_PASSWORD=admin \
+  book-library-system</pre>
+<p>The Dockerfile uses a multi-stage build with Eclipse Temurin 17 JDK for build and Eclipse Temurin 17 JRE for runtime.</p>
+
+<h2>Configuration</h2>
+<table><tr><th>Variable</th><th>Purpose</th><th>Default</th></tr><tr><td><code>SERVER_PORT</code></td><td>HTTP port</td><td><code>8080</code></td></tr><tr><td><code>APP_SECURITY_USERNAME</code></td><td>Basic Auth username</td><td><code>admin</code></td></tr><tr><td><code>APP_SECURITY_PASSWORD</code></td><td>Basic Auth password</td><td><code>admin</code></td></tr><tr><td><code>SPRING_DATASOURCE_URL</code></td><td>JDBC URL</td><td>H2 in-memory database</td></tr><tr><td><code>SPRING_FLYWAY_ENABLED</code></td><td>Enable Flyway migrations</td><td><code>true</code></td></tr><tr><td><code>SPRINGDOC_SWAGGER_UI_ENABLED</code></td><td>Enable Swagger UI</td><td><code>true</code></td></tr></table>
+
+<h2>Assumptions</h2>
+<ol><li>Borrower email addresses are unique.</li><li>ISBN values are stored as trimmed strings and are not check-digit validated.</li><li>Title and author equality for the same ISBN is exact after trimming.</li><li>Borrowing is performed by physical book id, not by ISBN.</li><li>A borrower can borrow multiple different books at the same time.</li><li>A book can only be returned by the borrower who currently has it.</li><li>H2 is acceptable for local development and automated tests.</li><li>PostgreSQL can be used in deployed environments through environment configuration.</li></ol>
+
+<h2>Requirement Mapping</h2>
+<table><tr><th>Requirement</th><th>Implementation</th></tr><tr><td>Use Java 17 and Spring Boot</td><td>Configured in <code>pom.xml</code>; application uses Spring Boot 4.0.6.</td></tr><tr><td>Configurable runtime environment</td><td>Environment variables in <code>application.properties</code>.</td></tr><tr><td>Package dependencies</td><td>Maven dependencies and Maven wrapper.</td></tr><tr><td>Data validation</td><td>Jakarta Bean Validation DTO annotations.</td></tr><tr><td>Error handling</td><td><code>ApiExceptionHandler</code> with ProblemDetail JSON.</td></tr><tr><td>Store borrower and book data</td><td>JPA entities, repositories, Flyway schema.</td></tr><tr><td>REST API endpoints</td><td><code>BookController</code> and <code>BorrowerController</code>.</td></tr><tr><td>Multiple copies per ISBN</td><td>Service allows same ISBN with same title and author.</td></tr><tr><td>Prevent mismatched ISBN metadata</td><td>Service returns <code>409 Conflict</code>.</td></tr><tr><td>Prevent double borrowing</td><td>Pessimistic lock and availability check.</td></tr><tr><td>Clear API documentation</td><td>README, Swagger UI, Postman collection, and this document.</td></tr></table>
+</body>
+</html>

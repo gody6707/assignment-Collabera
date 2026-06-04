@@ -326,11 +326,27 @@ Known limits: production-grade secret management, deployment release promotion, 
 
 The spy-based API integration test writes JSON result artifacts to `target/test-results/library-api-spy-integration-test.json` and `target/surefire-reports/TEST-com.assignment.book.assignment.api.LibraryApiSpyIntegrationTests.json`.
 
+## Coverage
+
+Generate the JaCoCo coverage report with:
+
+```bash
+./mvnw verify
+```
+
+Report outputs:
+
+- HTML: `target/site/jacoco/index.html`
+- XML: `target/site/jacoco/jacoco.xml`
+- CSV: `target/site/jacoco/jacoco.csv`
+
+The Maven build enforces minimum coverage of `90%` line coverage and `50%` branch coverage.
+
 ## CI/CD
 
 GitHub Actions workflows are included under `.github/workflows`:
 
-- `ci.yml` runs on pull requests and pushes to `main` or `master`. It sets up Java 17, runs `./mvnw -B verify`, and builds the Docker image without publishing it.
+- `ci.yml` runs on pull requests and pushes to `main` or `master`. It sets up Java 17, runs `./mvnw -B verify`, uploads the JaCoCo report artifact, and builds the Docker image without publishing it.
 - `docker-publish.yml` runs on pushes to `main` or `master`, version tags matching `v*.*.*`, or manual dispatch. It builds and publishes the Docker image to GitHub Container Registry as `ghcr.io/<owner>/<repo>`.
 
 Publishing uses the built-in `GITHUB_TOKEN`; ensure GitHub Actions has package write permissions enabled for the repository.
